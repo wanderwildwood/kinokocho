@@ -88,7 +88,7 @@ fun PhotoSheet(
 
     var choosing by remember { mutableStateOf<PhotoSlot?>(null) }
 
-    val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { ok ->
+    val camera = rememberLauncherForActivityResult(Cameras.TakePicture()) { ok ->
         val (slot, fileName) = pending ?: return@rememberLauncherForActivityResult
         pending = null
         if (ok) {
