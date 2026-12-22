@@ -26,6 +26,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -263,11 +265,15 @@ private fun Journal(vm: JournalViewModel = viewModel()) {
     var coverage by remember { mutableStateOf(!coverageSeen.getBoolean("coverage_seen", false)) }
     if (coverage) {
         EInkDialog(onDismiss = {}) {
-            TextMMD(stringResource(R.string.coverage_statement))
-            TextMMD(
-                stringResource(R.string.safety_disclaimer),
-                modifier = Modifier.padding(top = 10.dp),
-            )
+            // The words scroll and the button stays: in a wide or large phone font they are taller
+            // than the screen, and this page has no other way out.
+            Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
+                TextMMD(stringResource(R.string.coverage_statement))
+                TextMMD(
+                    stringResource(R.string.safety_disclaimer),
+                    modifier = Modifier.padding(top = 10.dp),
+                )
+            }
             ButtonMMD(
                 onClick = {
                     coverageSeen.edit().putBoolean("coverage_seen", true).apply()
