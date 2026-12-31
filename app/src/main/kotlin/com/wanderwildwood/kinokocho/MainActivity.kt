@@ -24,6 +24,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.rememberScrollState
@@ -49,6 +50,7 @@ import com.wanderwildwood.kinokocho.ui.JournalExport
 import com.wanderwildwood.kinokocho.ui.JournalImport
 import com.wanderwildwood.kinokocho.ui.CandidateScreen
 import com.wanderwildwood.kinokocho.ui.EntryScreen
+import com.wanderwildwood.kinokocho.ui.FindPage
 import com.wanderwildwood.kinokocho.ui.JournalScreen
 import com.wanderwildwood.kinokocho.ui.BackupDialog
 import com.wanderwildwood.kinokocho.ui.PhotoSheet
@@ -105,7 +107,10 @@ private fun Journal(vm: JournalViewModel = viewModel()) {
     // Opening a find reads it back; starting one asks questions. The same draft serves
     // both, because an entry is amended far more often than it is finished — the spore
     // print is not known until the morning.
-    var reading by remember { mutableStateOf(false) }
+    var reading by rememberSaveable { mutableStateOf(false) }
+    // Which part of the find being read is open on a page of its own. Held here so that it
+    // is still open on the way back from a mushroom's page or from a question.
+    var findPage by rememberSaveable { mutableStateOf<FindPage?>(null) }
 
     /*
      * The journal is the front door and "Record a find" opens the key.
@@ -189,8 +194,8 @@ private fun Journal(vm: JournalViewModel = viewModel()) {
 
         open == null -> JournalScreen(
             entries = kept,
-            onOpen = { id -> reading = true; vm.open(id) },
-            onNew = { reading = false; vm.resumeOrStart() },
+            onOpen = { id -> findPage = null; reading = true; vm.open(id) },
+            onNew = { findPage = null; reading = false; vm.resumeOrStart() },
             onAbout = { about = true },
             onBackup = { backup = true },
             deleted = trashed != null || thrownAway != null,
@@ -212,6 +217,8 @@ private fun Journal(vm: JournalViewModel = viewModel()) {
         reading -> EntryScreen(
             vm = vm,
             draft = open,
+            page = findPage,
+            onPage = { findPage = it },
             onContinue = { reading = false },
             onAddPhoto = { photographing = true },
             onClose = { reading = false; vm.close() },

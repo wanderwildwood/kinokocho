@@ -216,11 +216,15 @@
     <!-- ============================================================ -->
     <!-- Entry: one find in the journal, with everything recorded about it -->
 
-    <!-- Under the date. %1$s is the characters count, %2$s the photographs count -->
-    <string name="entry_counts">%1$s · %2$s</string>
-    <!-- Under the date while no spore print is recorded yet ("pending" = still to come) -->
+    <!-- Title bar of a saved find -->
+    <string name="entry_title">One find</string>
+    <!-- Under the name. %1$s is the date, %2$s the place as typed -->
+    <string name="entry_date_place">%1$s · %2$s</string>
+    <!-- Row that opens age, condition and the measurements -->
+    <string name="entry_row_specimen">Age, condition and size</string>
+    <!-- On a find while no spore print is recorded yet ("pending" = still to come) -->
     <string name="entry_spore_print_pending">Spore print pending</string>
-    <!-- Button at the foot of a saved find; the second tap says journal_delete_armed -->
+    <!-- In the menu of a saved find; the second tap says journal_delete_armed -->
     <string name="entry_delete">Delete this find</string>
     <!-- Characters = observed features of the mushroom that were answered -->
     <plurals name="entry_characters">
@@ -237,6 +241,8 @@
     <string name="entry_deferred_cannot_say">I tried and cannot say</string>
     <string name="entry_section_not_ruled_out">Not yet ruled out</string>
     <string name="entry_nothing_fits">Nothing fits everything you wrote down. These come nearest, and one of the answers may be worth looking at again.</string>
+    <!-- The same on the front page of a find, where no names follow it -->
+    <string name="entry_nothing_fits_row">Nothing fits everything you wrote down.</string>
     <!-- %1$d species still fit, of %2$d -->
     <string name="candidate_unchecked">Nothing is recorded on its %1$s, so that was not checked.</string>
     <string name="entry_still_fit">%1$d of %2$d still fit what you wrote down.</string>
@@ -245,7 +251,7 @@
     <!-- %1$s is a list of characters (features) that would rule it in or out -->
     <string name="entry_would_settle">Would settle it: %1$s</string>
     <!-- %1$d more dangerous species not listed -->
-    <string name="entry_dangerous_more">…and %1$d more, which answering anything above will start to rule out.</string>
+    <string name="entry_dangerous_more">…and %1$d more, which answering more will start to rule out.</string>
     <string name="entry_section_missing">What would have narrowed it most</string>
     <!-- Under a character that can only be answered later -->
     <string name="entry_missing_at_home">at home, not in the field</string>
