@@ -19,8 +19,8 @@ import com.wanderwildwood.kinokocho.R
  *
  * The database says of itself that it holds notes that cannot be taken again: the mushroom is
  * gone and the season is over. A phone is lost, dropped in a stream or replaced, and a book that
- * lives in exactly one place is a book with a date on it. It sits on the journal, one row under
- * the title, rather than in About: About is only the standard About.
+ * lives in exactly one place is a book with a date on it. It opens from the journal's i, beside
+ * About rather than in it: About is only the standard About.
  */
 @Composable
 fun BackupDialog(onDismiss: () -> Unit, onExport: () -> Unit, onImport: () -> Unit) {
@@ -46,15 +46,4 @@ private fun BackupAction(title: Int, body: Int, onClick: () -> Unit) {
         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(onClick = onClick).padding(top = 14.dp),
     )
     TextMMD(stringResource(body), style = MaterialTheme.typography.bodySmall)
-}
-
-/** The row on the journal that opens the backup dialog. */
-@Composable
-fun BackupRow(onOpen: () -> Unit) {
-    TextMMD(
-        stringResource(R.string.backup_row),
-        style = MaterialTheme.typography.bodySmall,
-        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(onClick = onOpen)
-            .padding(horizontal = 16.dp, vertical = 12.dp),
-    )
 }

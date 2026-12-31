@@ -193,7 +193,6 @@ private fun Journal(vm: JournalViewModel = viewModel()) {
             onNew = { reading = false; vm.resumeOrStart() },
             onAbout = { about = true },
             onBackup = { backup = true },
-            onDelete = vm::trash,
             deleted = trashed != null || thrownAway != null,
             deletedText = if (thrownAway != null) R.string.journal_thrown_away else R.string.journal_deleted,
             onUndo = { if (thrownAway != null) vm.undoDiscard() else vm.undoTrash() },
@@ -217,6 +216,14 @@ private fun Journal(vm: JournalViewModel = viewModel()) {
             onAddPhoto = { photographing = true },
             onClose = { reading = false; vm.close() },
             onCandidate = { candidate = it },
+            // Back to the journal, where the find is hidden and Undo is offered.
+            onDelete = {
+                open.observationId?.let { id ->
+                    reading = false
+                    vm.close()
+                    vm.trash(id)
+                }
+            },
         )
 
         else -> NewEntryScreen(

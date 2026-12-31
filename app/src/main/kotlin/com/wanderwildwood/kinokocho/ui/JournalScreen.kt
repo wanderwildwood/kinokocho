@@ -6,7 +6,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -25,12 +24,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.mudita.mmd.components.buttons.ButtonMMD
@@ -38,7 +39,6 @@ import com.mudita.mmd.components.divider.HorizontalDividerMMD
 import com.mudita.mmd.components.text_field.TextFieldMMD
 import com.wanderwildwood.kinokocho.R
 import com.wanderwildwood.kinokocho.data.FullObservation
-import com.wanderwildwood.kinokocho.data.MeasurementRow
 import java.util.Locale
 
 /**
@@ -56,24 +56,33 @@ fun JournalScreen(
     onNew: () -> Unit,
     onAbout: () -> Unit,
     onBackup: () -> Unit = {},
-    onDelete: (Long) -> Unit,
     deleted: Boolean = false,
     /** What the Undo bar says: a find deleted from the journal, or one thrown away. */
     @StringRes deletedText: Int = R.string.journal_deleted,
     onUndo: () -> Unit = {},
     seasonRow: (@Composable () -> Unit)? = null,
 ) {
+    // The i opens the two things behind it: the backup, and About.
+    var menu by rememberSaveable { mutableStateOf(false) }
+    if (menu) {
+        JournalMenu(
+            onDismiss = { menu = false },
+            onBackup = { menu = false; onBackup() },
+            onAbout = { menu = false; onAbout() },
+        )
+    }
+
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize()) {
 
             TopAppBarMMD(
                 title = { TextMMD(stringResource(R.string.journal_title)) },
                 actions = {
-                    // About lives behind an i, not in a settings list: it is the first thing
-                    // a stranger looks for and it is not a setting. A 22dp mark in a 48dp
+                    // Backup and About live behind an i, not in a settings list: it is the first
+                    // thing a stranger looks for and neither is a setting. A 22dp mark in a 48dp
                     // target, the same three numbers as every other app of this shop.
                     Box(
-                        Modifier.size(48.dp).clickable(onClick = onAbout),
+                        Modifier.size(48.dp).clickable(role = Role.Button) { menu = true },
                         contentAlignment = Alignment.Center,
                     ) {
                         Icon(
@@ -88,9 +97,10 @@ fun JournalScreen(
 
             // What is about this month, before anything has been found. It is the one
             // thing a journal can say when it is still empty.
-            seasonRow?.invoke()
-            BackupRow(onOpen = onBackup)
-            DottedRule()
+            if (seasonRow != null) {
+                seasonRow()
+                DottedRule()
+            }
 
             /*
              * A way to find one again.
@@ -136,11 +146,10 @@ fun JournalScreen(
                 }
                 else -> {
                     val listState = rememberLazyListState()
-                    Box(Modifier.weight(1f).padding(top = 8.dp)) {
+                    Box(Modifier.weight(1f)) {
                         PagedColumn(state = listState, showCutRow = true) {
                             items(shown, key = { it.observation.id }) { entry ->
-                                EntryRow(entry, onOpen = { onOpen(entry.observation.id) },
-                                    onDelete = { onDelete(entry.observation.id) })
+                                EntryRow(entry, onOpen = { onOpen(entry.observation.id) })
                                 DottedRule()
                             }
                         }
@@ -195,73 +204,46 @@ private fun Empty(modifier: Modifier = Modifier) {
 }
 
 /**
- * One find.
+ * One find: its name large, and one quiet line under it.
  *
- * Deliberately shows what was recorded rather than what it might be. A row that said
- * a name would be the app guessing, and it does not guess — so the row carries the
- * date, the place if there is one, and how much of the sheet was filled in.
+ * The name is only ever what somebody wrote down; the app does not guess one, so a find
+ * without it says so. How much of the sheet was filled in, the photographs and a spore
+ * print still to come are inside the find, and so is deleting it.
  */
 @Composable
-private fun EntryRow(entry: FullObservation, onOpen: () -> Unit, onDelete: () -> Unit) {
-    var armed by rememberArmedFlag()
+private fun EntryRow(entry: FullObservation, onOpen: () -> Unit) {
+    val context = LocalContext.current
+    val named = entry.observation.identifiedAs.takeIf { it.isNotBlank() }
 
-    Row(
+    Column(
         Modifier
             .fillMaxWidth()
-            .clickable { if (armed) armed = false else onOpen() }
+            .clickable(role = Role.Button, onClick = onOpen)
             .padding(horizontal = 16.dp, vertical = 12.dp),
-        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Column(Modifier.weight(1f)) {
-            // The name leads once there is one. A journal you can read back is a list
-            // of what things were, and the date is what it falls back to.
-            val named = entry.observation.identifiedAs.takeIf { it.isNotBlank() }
-            TextMMD(
-                when {
-                    armed -> stringResource(R.string.journal_delete_armed)
-                    named != null -> named
-                    else -> dateOf(entry.observation.recordedAt)
-                },
-                style = MaterialTheme.typography.bodyMedium,
-                fontWeight = FontWeight.Bold,
-            )
-            // Not counting the ones the reader looked at and could not say. Those are
-            // rows too now, and counting them would tell somebody they had recorded
-            // twelve characters when four of them are "I could not tell".
-            val counted = entry.characters
-                .filterNot { it.valueId == MeasurementRow.NOT_TESTED }
-                .map { it.characterId }.distinct().size
-            val place = entry.observation.placeNote.takeIf { it.isNotBlank() }
-            TextMMD(
-                listOfNotNull(
-                    named?.let { dateOf(entry.observation.recordedAt) },
-                    place,
-                    pluralStringResource(R.plurals.journal_row_characters, counted, counted),
-                    entry.photos.size.takeIf { it > 0 }
-                        ?.let { pluralStringResource(R.plurals.journal_row_photos, it, it) },
-                    // Spore print pending is the whole reason an entry stays open, so
-                    // it is said on the row rather than found by opening it.
-                    // Gone once the print is recorded — and also once the reader has
-                    // said they tried and it never dropped, which is an answer and not
-                    // a thing still to do.
-                    stringResource(R.string.journal_row_spore_print_pending).takeIf {
-                        entry.characters.none { c -> c.characterId == "spore_print" }
-                    },
-                ).joinToString(" · "),
-                style = MaterialTheme.typography.bodySmall,
-            )
-        }
-        Icon(
-            painter = painterResource(R.drawable.ic_remove),
-            contentDescription = if (armed) stringResource(R.string.journal_delete_armed) else stringResource(R.string.journal_cd_delete),
-            tint = MaterialTheme.colorScheme.onSurface,
-            modifier = Modifier
-                .clickable { if (armed) onDelete() else armed = true }
-                .padding(12.dp)
-                .size(24.dp),
+        TextMMD(
+            named ?: stringResource(R.string.journal_not_named),
+            style = MaterialTheme.typography.bodyLarge,
+            fontWeight = if (named != null) FontWeight.Bold else FontWeight.Normal,
+        )
+        TextMMD(
+            listOfNotNull(
+                FindDate.brief(context, entry.observation.recordedAt),
+                rowDetail(entry.observation.placeNote, entry.observation.note),
+            ).joinToString(" · "),
+            style = MaterialTheme.typography.bodySmall,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
         )
     }
 }
+
+/** What follows the date on a row: the place, else the note, on one run of text; null if neither. */
+internal fun rowDetail(place: String, note: String): String? =
+    listOf(place, note)
+        .firstOrNull { it.isNotBlank() }
+        ?.trim()
+        ?.replace(Regex("\\s+"), " ")
 
 /**
  * The finds a search matches, or all of them when nothing is being searched for.
@@ -291,6 +273,3 @@ fun List<FullObservation>.matching(
  * Below this the list is the search. A box over four finds is furniture.
  */
 private const val ENOUGH_TO_LOSE_ONE_IN = 6
-
-@Composable
-private fun dateOf(millis: Long): String = FindDate.shown(LocalContext.current, millis)

@@ -1,5 +1,9 @@
 package com.wanderwildwood.kinokocho.ui
 
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.foundation.Image
@@ -403,19 +407,21 @@ fun SeasonRow(month: Int, count: Int, onOpen: () -> Unit) {
     Row(
         Modifier
             .fillMaxWidth()
-            .clickable(onClick = onOpen)
-            .padding(horizontal = 16.dp, vertical = 10.dp),
+            .heightIn(min = 48.dp)
+            .clickable(role = Role.Button, onClick = onOpen)
+            .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(
-            painter = painterResource(R.drawable.art_launcher_chanterelle),
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.onSurface,
-            modifier = Modifier.size(22.dp).padding(end = 8.dp),
-        )
         TextMMD(
-            stringResource(R.string.season_row, count, monthName),
-            style = MaterialTheme.typography.bodySmall,
+            pluralStringResource(R.plurals.season_row, count, count, monthName),
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.weight(1f, fill = false),
+        )
+        // The mark is for the eye; a screen reader already hears a button.
+        TextMMD(
+            "\u203a",
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.padding(start = 6.dp).clearAndSetSemantics {},
         )
     }
 }

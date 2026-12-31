@@ -72,6 +72,7 @@ fun EntryScreen(
     onAddPhoto: () -> Unit,
     onClose: () -> Unit,
     onCandidate: (String) -> Unit = {},
+    onDelete: () -> Unit = {},
 ) {
     /*
      * Keyed on the answers, because nothing else changes them.
@@ -117,6 +118,16 @@ fun EntryScreen(
                 style = MaterialTheme.typography.bodySmall,
                 modifier = Modifier.padding(top = 2.dp),
             )
+            // Why an entry stays open overnight, so it is said at the top. Gone once the print
+            // is recorded, or once the reader has said they tried and it never dropped.
+            if (sporePrintPending && "spore_print" !in draft.answers.notTested) {
+                TextMMD(
+                    stringResource(R.string.entry_spore_print_pending),
+                    style = MaterialTheme.typography.bodySmall,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.padding(top = 2.dp),
+                )
+            }
         }
 
         /*
@@ -656,8 +667,23 @@ fun EntryScreen(
 
             OutlinedButtonMMD(
                 onClick = onClose,
-                modifier = Modifier.fillMaxWidth().padding(top = 6.dp, bottom = 20.dp),
+                modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
             ) { TextMMD(stringResource(R.string.entry_close)) }
+        }
+
+        // Last, and apart from Close. Asked twice; the journal then offers Undo.
+        item {
+            var armed by rememberArmedFlag(draft.uuid)
+            OutlinedButtonMMD(
+                onClick = { if (armed) onDelete() else armed = true },
+                modifier = Modifier.fillMaxWidth().padding(top = 16.dp, bottom = 20.dp),
+            ) {
+                TextMMD(
+                    stringResource(if (armed) R.string.journal_delete_armed else R.string.entry_delete),
+                    fontWeight = if (armed) FontWeight.Bold else FontWeight.Normal,
+                    textAlign = TextAlign.Center,
+                )
+            }
         }
     }
     }

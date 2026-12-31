@@ -1,6 +1,6 @@
 # Privacy
 
-Last updated 29 December 2026.
+Last updated 31 December 2026.
 
 Mushroom Journal keeps your journal on your phone, and it cannot go online: it has no
 internet permission. Nothing leaves the phone unless you send it yourself, through the
@@ -97,7 +97,7 @@ or a backup you save.
 
 ## Keeping a copy
 
-Under the Backup row beneath the journal title there is "Keep a copy of everything", which writes the whole journal — every
+Behind the i on the journal screen, under "Back up or restore the journal", there is "Keep a copy of everything", which writes the whole journal — every
 kept find and every photograph — into a zip and opens the system's save screen. Where it goes
 from there is entirely your choice: a folder on the phone, a card, a drive app. The app never
 sends a backup anywhere itself; it cannot reach the network at all.
@@ -162,7 +162,7 @@ If you are in the EU, the EEA or the UK, the GDPR gives you the right to:
 
 Similar laws elsewhere, such as the CCPA in California, give you the right to know, delete and correct, and to opt out of the sale or sharing of your data. Nothing from Mushroom Journal is sold or shared.
 
-Since Mushroom Journal keeps what it stores only on your phone, you can exercise most of these rights yourself: edit or delete a find in the app, keep a copy of everything from the Backup row under the journal title, clear the app's data in Android's settings, or uninstall the app, which deletes all of it. For anything you cannot do yourself, write to the address above.
+Since Mushroom Journal keeps what it stores only on your phone, you can exercise most of these rights yourself: edit or delete a find in the app, keep a copy of everything from the i on the journal screen, clear the app's data in Android's settings, or uninstall the app, which deletes all of it. For anything you cannot do yourself, write to the address above.
 <!-- /shared-about privacy section -->
 
 <!-- shared-about legal section -->

@@ -15,8 +15,8 @@ import com.wanderwildwood.kinokocho.R
  *
  * The privacy lines stay because a record of where someone forages is worth more to a stranger
  * than a record of their games. Backup
- * (copy of everything, reading one back) is no longer here: it lives in the journal's own Backup
- * dialog.
+ * (copy of everything, reading one back) is not here: it has its own Backup dialog, opened from
+ * the journal's i.
  */
 @Composable
 fun AboutDialog(onDismiss: () -> Unit) {

@@ -7,7 +7,12 @@
 
     <!-- Heading at the top of the journal (the app's name) -->
     <string name="journal_title">Mushroom Journal</string>
-    <string name="journal_cd_about">About</string>
+    <!-- Screen reader label of the i, which opens backup and About -->
+    <string name="journal_cd_about">About and backup</string>
+    <!-- Button under the i; the other one there is backup_row -->
+    <string name="menu_about">About Mushroom Journal</string>
+    <!-- A row of the list whose find has no name written down -->
+    <string name="journal_not_named">Not named yet</string>
     <!-- Placeholder in the search field over the list: what can be searched for -->
     <string name="journal_search_placeholder">A name, a place, a month</string>
     <string name="journal_search_no_match">Nothing here matches that.</string>
@@ -15,24 +20,12 @@
     <string name="journal_record_a_find">Record a find</string>
     <string name="journal_empty_title">Nothing recorded yet.</string>
     <string name="journal_empty_body">A find is worth recording even when you never learn what it was. Answer whatever you can see and leave the rest.</string>
-    <!-- Delete is a two-tap action; this replaces the row's title after the first tap -->
+    <!-- Delete is a two-tap action inside a find; this replaces the button's words after the first tap -->
     <string name="journal_delete_armed">Delete this find — tap again</string>
     <string name="journal_deleted">The find was deleted.</string>
     <!-- Undo bar after "No, throw it away" on a find never saved -->
     <string name="journal_thrown_away">The find was thrown away.</string>
     <string name="journal_undo">Undo</string>
-    <string name="journal_cd_delete">Delete this find</string>
-    <!-- Row details, joined with " · ": how many characters (features) were answered -->
-    <plurals name="journal_row_characters">
-        <item quantity="one">%d character</item>
-        <item quantity="other">%d characters</item>
-    </plurals>
-    <plurals name="journal_row_photos">
-        <item quantity="one">%d photo</item>
-        <item quantity="other">%d photos</item>
-    </plurals>
-    <!-- Row detail: no spore print recorded yet ("pending" = still to come) -->
-    <string name="journal_row_spore_print_pending">spore print pending</string>
 
     <!-- ============================================================ -->
     <!-- Save dialog: asked at the end of keying out, whether to keep the find -->
@@ -165,7 +158,10 @@
     <string name="season_sought_intoxicating">Intoxicating in its own right.</string>
     <string name="season_sought_unknown">Nothing documented either way.</string>
     <!-- Row on the journal screen. %1$d species are about in month %2$s -->
-    <string name="season_row">%1$d about in %2$s</string>
+    <plurals name="season_row">
+        <item quantity="one">%1$d kind about in %2$s</item>
+        <item quantity="other">%1$d kinds about in %2$s</item>
+    </plurals>
 
     <!-- ============================================================ -->
     <!-- Candidate: the page for one species, held up against the find -->
@@ -222,6 +218,10 @@
 
     <!-- Under the date. %1$s is the characters count, %2$s the photographs count -->
     <string name="entry_counts">%1$s · %2$s</string>
+    <!-- Under the date while no spore print is recorded yet ("pending" = still to come) -->
+    <string name="entry_spore_print_pending">Spore print pending</string>
+    <!-- Button at the foot of a saved find; the second tap says journal_delete_armed -->
+    <string name="entry_delete">Delete this find</string>
     <!-- Characters = observed features of the mushroom that were answered -->
     <plurals name="entry_characters">
         <item quantity="one">%d character</item>
@@ -328,7 +328,7 @@
     <string name="about_schema_credit">Character schema and drawings — original, this project.</string>
     <!-- A citation: the DELTA system by Watson and Dallwitz, 1974 -->
     <string name="about_delta_credit">Question order after Watson &amp; Dallwitz, DELTA, 1974.</string>
-    <!-- Backup dialog, opened from the row under the journal title: the copy of everything and reading it back -->
+    <!-- Backup dialog, opened from the i on the journal: the copy of everything and reading it back -->
     <string name="backup_row">Back up or restore the journal</string>
     <string name="backup_title">Backup</string>
     <!-- Tappable: export a backup of the journal -->
@@ -418,12 +418,12 @@
     <string name="privacy_contact_title">How to contact us</string>
     <string name="privacy_contact">Write to email@wanderthe.dev, about your data or anything else.</string>
     <string name="privacy_rights_title">Your rights</string>
-    <string name="privacy_rights">Under the GDPR you can ask to see the data held about you, to have it corrected or deleted, to limit or object to its use, to take a copy with you, to withdraw consent, and to complain to a data protection authority. Since the app keeps what it stores only on your phone, you can do most of this yourself: edit or delete a find in the app, keep a copy of everything from the Backup row under the journal title, clear the app\'s data in Android\'s settings, or uninstall the app.</string>
+    <string name="privacy_rights">Under the GDPR you can ask to see the data held about you, to have it corrected or deleted, to limit or object to its use, to take a copy with you, to withdraw consent, and to complain to a data protection authority. Since the app keeps what it stores only on your phone, you can do most of this yourself: edit or delete a find in the app, keep a copy of everything from the i on the journal screen, clear the app\'s data in Android\'s settings, or uninstall the app.</string>
     <string name="privacy_basis_title">Legal basis and how long data is kept</string>
     <string name="privacy_basis">The app gives the developer no personal data, so the developer needs no legal basis for it under the GDPR. What the app does on this phone, it does for you and for your own use.</string>
     <string name="privacy_kept">What the app keeps on this phone stays until you delete it, clear the app\'s data in Android\'s settings or uninstall the app. Anything saved, shared or synced outside the app stays there until it is removed there.</string>
     <string name="privacy_home">When Home, the author\'s launcher, is on the phone, the app follows its dark mode switch. It asks Home only whether dark mode is on, and the answer stays on the phone.</string>
-    <string name="legal_updated">Last updated 29 December 2026.</string>
+    <string name="legal_updated">Last updated 31 December 2026.</string>
     <!-- /shared-about -->
     <string name="settings_dark">Dark mode</string>
     <string name="page_arrow_previous">Previous page</string>
