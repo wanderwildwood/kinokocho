@@ -1,0 +1,432 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Mushroom Journal</string>
+
+    <!-- ============================================================ -->
+    <!-- Journal: the list of finds, the first screen -->
+
+    <!-- Heading at the top of the journal (the app's name) -->
+    <string name="journal_title">Mushroom Journal</string>
+    <string name="journal_cd_about">Über</string>
+    <!-- Placeholder in the search field over the list: what can be searched for -->
+    <string name="journal_search_placeholder">Ein Name, ein Ort, ein Monat</string>
+    <string name="journal_search_no_match">Nichts hier passt dazu.</string>
+    <!-- The main button: start recording a new mushroom (verb) -->
+    <string name="journal_record_a_find">Fund aufnehmen</string>
+    <string name="journal_empty_title">Noch nichts aufgenommen.</string>
+    <string name="journal_empty_body">Ein Fund ist es wert, festgehalten zu werden, auch wenn du nie erfährst, was es war. Beantworte, was du sehen kannst, und lass den Rest offen.</string>
+    <!-- Delete is a two-tap action; this replaces the row's title after the first tap -->
+    <string name="journal_delete_armed">Diesen Fund löschen — noch einmal tippen</string>
+    <string name="journal_deleted">Der Fund wurde gelöscht.</string>
+    <!-- Undo bar after "No, throw it away" on a find never saved -->
+    <string name="journal_thrown_away">Der Fund wurde verworfen.</string>
+    <string name="journal_undo">Rückgängig</string>
+    <string name="journal_cd_delete">Diesen Fund löschen</string>
+    <!-- Row details, joined with " · ": how many characters (features) were answered -->
+    <plurals name="journal_row_characters">
+        <item quantity="one">%d Merkmal</item>
+        <item quantity="other">%d Merkmale</item>
+    </plurals>
+    <plurals name="journal_row_photos">
+        <item quantity="one">%d Foto</item>
+        <item quantity="other">%d Fotos</item>
+    </plurals>
+    <!-- Row detail: no spore print recorded yet ("pending" = still to come) -->
+    <string name="journal_row_spore_print_pending">Sporenabdruck ausstehend</string>
+
+    <!-- ============================================================ -->
+    <!-- Save dialog: asked at the end of keying out, whether to keep the find -->
+
+    <string name="save_title">Im Journal speichern?</string>
+    <!-- What was recorded. %1$s is the characters count below, %2$s the photographs count -->
+    <string name="save_counts_with_photographs">%1$s und %2$s.</string>
+    <!-- What was recorded, no photographs. %1$s is the characters count below -->
+    <string name="save_counts">%1$s.</string>
+    <!-- Characters = observed features of the mushroom that were answered -->
+    <plurals name="save_characters">
+        <item quantity="one">%d Merkmal</item>
+        <item quantity="other">%d Merkmale</item>
+    </plurals>
+    <plurals name="save_photographs">
+        <item quantity="one">%d Aufnahme</item>
+        <item quantity="other">%d Aufnahmen</item>
+    </plurals>
+    <string name="save_body">Lohnt sich, wenn du morgen einen Sporenabdruck ergänzen oder später jemanden danach fragen möchtest.</string>
+    <string name="save_confirm">Behalten</string>
+    <string name="save_discard">Nein, verwerfen</string>
+    <!-- Goes back to the questions without saving or discarding -->
+    <string name="save_keep_answering">Weiter beantworten</string>
+
+    <!-- ============================================================ -->
+    <!-- Place field: where the find was, typed or taken from the phone -->
+
+    <string name="place_placeholder">Der Ort, in deinen eigenen Worten</string>
+    <!-- Button: fill in the phone's approximate (coarse) location -->
+    <string name="place_take_position">Ungefähr meinen Standort übernehmen</string>
+    <!-- Button, once a position is held: take the location again -->
+    <string name="place_take_again">Noch einmal übernehmen</string>
+    <!-- The held position. %1$s is latitude, %2$s longitude, two decimal places -->
+    <string name="place_roughly">Ungefähr %1$s, %2$s</string>
+    <!-- Shown while the phone is asked for its position, up to about 20 seconds -->
+    <string name="place_finding">Standort wird ermittelt…</string>
+    <!-- Shown when no position came within about 20 seconds -->
+    <string name="place_no_recent_position">Das Telefon konnte seinen Standort nicht ermitteln. Versuch es noch einmal oder gib den Ort von Hand ein.</string>
+    <!-- Shown when the location permission is refused -->
+    <string name="place_permission_refused">Nicht erlaubt. Gib den Ort stattdessen von Hand ein — das klappt genauso gut.</string>
+
+    <!-- ============================================================ -->
+    <!-- New entry: the questions asked while keying out a find -->
+
+    <!-- Tappable line at the top that goes back to the journal (the app's name) -->
+    <string name="entry_new_journal_link">Mushroom Journal</string>
+    <!-- The same, with how many finds the journal holds -->
+    <string name="entry_new_journal_link_count">Mushroom Journal · %1$d</string>
+    <string name="entry_new_choose_many">Wähle so viele, wie zutreffen.</string>
+    <!-- Skip button for a character that could not be tested -->
+    <string name="entry_new_cannot_say">Habe geschaut, kann es nicht sagen</string>
+    <string name="entry_new_skip">Überspringen</string>
+    <string name="entry_new_nothing_more">Keine weiteren Fragen</string>
+    <string name="entry_new_nothing_fits_done">Nichts passt zu allem, was du notiert hast — ein echter Pilz gegen die Beschreibung eines typischen. Diese kommen am nächsten, und eine der Antworten lohnt vielleicht noch einen zweiten Blick.</string>
+    <string name="entry_new_all_answered">Jede Frage, die diese unterscheiden würde, wurde beantwortet oder übersprungen.</string>
+    <string name="entry_new_add_photograph">Foto hinzufügen</string>
+    <string name="entry_new_done">Fertig</string>
+    <!-- Footer before any answer: narrowing = narrowing down the candidates -->
+    <string name="entry_new_start_narrowing">Beantworte etwas, um die Auswahl einzugrenzen.</string>
+    <string name="entry_new_nothing_fits_nearest">Nichts passt zu allem, was du gesagt hast. Am nächsten kommen:</string>
+    <!-- %1$d is how many species are still possible, %2$s the closest one -->
+    <string name="entry_new_closest_of">Am nächsten unter %1$d: %2$s</string>
+    <!-- Deadly species not yet excluded. %1$s is a list of scientific names -->
+    <string name="entry_new_not_ruled_out">Noch nicht ausgeschlossen: %1$s</string>
+    <!-- Button: take a photograph (noun) -->
+    <string name="entry_new_photo">Foto</string>
+    <!-- The same, with how many photographs are taken -->
+    <string name="entry_new_photo_count">Foto (%1$d)</string>
+    <string name="entry_new_next">Weiter</string>
+
+    <!-- ============================================================ -->
+    <!-- Parts of the mushroom: headings over the characters (features), in the order a person looks at one -->
+
+    <string name="group_whole">Das Ganze</string>
+    <string name="group_cap">Hut</string>
+    <!-- The gills, pores or teeth under the cap -->
+    <string name="group_gills">Unterseite</string>
+    <string name="group_stem">Stiel</string>
+    <!-- The inside of the mushroom, seen when it is cut or broken -->
+    <string name="group_flesh">Fleisch</string>
+    <string name="group_smell">Geruch und Geschmack</string>
+    <!-- Deliberately not "Spore print": the first row under it is the spore print, and a chemical spot test sits here too -->
+    <string name="group_spores">Sporen</string>
+    <!-- Place, what it grew on, nearby trees and the season -->
+    <string name="group_where">Wo und wann</string>
+    <!-- A character named with its part of the mushroom, for a list with no heading over it ("tells them apart: cap colour, gill colour"). %1$s is the character's short name in lower case, e.g. "colour" or "edge". Lower case: it may be capitalised or run into a sentence -->
+    <string name="character_in_full_cap">%1$s am Hut</string>
+    <string name="character_in_full_gill">%1$s an der Lamelle</string>
+    <string name="character_in_full_stem">%1$s am Stiel</string>
+    <string name="character_in_full_flesh">%1$s im Fleisch</string>
+
+    <!-- ============================================================ -->
+    <!-- Season: what is about this month, and looking a species up -->
+
+    <!-- Title while a search is typed -->
+    <string name="season_title_looking">Art nachschlagen</string>
+    <!-- Title. %1$s is the month name, e.g. "About in September" (about = around, out) -->
+    <string name="season_title_month">Jetzt zu finden: %1$s</string>
+    <string name="season_search_placeholder">Art nachschlagen, in jedem Monat</string>
+    <!-- %1$d species match the search, of %2$d in the region pack -->
+    <string name="season_search_count">%1$d von %2$d passen, egal in welchem Monat sie vorkommen.</string>
+    <!-- %1$d species of %2$d have been recorded in month %3$s -->
+    <string name="season_month_count">%1$d von %2$d in diesem Regionalpaket wurden in %3$s nachgewiesen. Saisonen sind nur ein Anhaltspunkt — Pilze lesen keine Kalender, und ein Fund außerhalb der Saison ist es gerade deshalb wert, notiert zu werden.</string>
+    <string name="season_worth_knowing">Wissenswert in diesem Monat</string>
+    <string name="season_worth_knowing_body">Die, nach denen Menschen suchen, und die, die Menschen schaden, oft zur selben Zeit unterwegs. „Gesucht“ heißt, dass Menschen danach suchen, nicht dass diese App dir gesagt hätte, irgendetwas sei sicher.</string>
+    <!-- Heading over search results -->
+    <string name="season_heading_found">Gefunden</string>
+    <!-- Heading over the rest of this month's species (about = around, out) -->
+    <string name="season_heading_also_about">Ebenfalls zu finden</string>
+    <string name="season_close">Schließen</string>
+    <!-- Line under a dangerous species; its own note may follow after a space -->
+    <string name="season_hazard_lethal">Kann tödlich sein.</string>
+    <string name="season_hazard_severe">Kann schweren Schaden anrichten.</string>
+    <string name="season_hazard_gi">Macht krank.</string>
+    <string name="season_hazard_intoxicating">Rauschwirkung.</string>
+    <!-- A sought-after species' line. %1$s is season_the_common_name or a scientific name, %2$s one of the season_harm_ phrases -->
+    <string name="season_taken_for">Wird für %1$s gehalten, das %2$s.</string>
+    <!-- A mushroom referred to by its common name within a sentence, e.g. "the Death Cap" -->
+    <string name="season_the_common_name">den %1$s</string>
+    <!-- Tail of season_taken_for: what the lookalike does to you -->
+    <string name="season_harm_lethal">tödlich sein kann</string>
+    <string name="season_harm_severe">schweren Schaden anrichten kann</string>
+    <string name="season_harm_gi">krank macht</string>
+    <string name="season_harm_intoxicating">Rauschwirkung hat</string>
+    <string name="season_harm_other">kein Speisepilz ist</string>
+    <!-- A sought-after species' line when it is confused with nothing dangerous -->
+    <string name="season_sought_after">Gesucht.</string>
+    <!-- Added after a sought-after species' line, following a space -->
+    <string name="season_sought_gi">Macht manche auch für sich allein krank.</string>
+    <string name="season_sought_intoxicating">Hat auch für sich allein Rauschwirkung.</string>
+    <string name="season_sought_unknown">In keiner Richtung dokumentiert.</string>
+    <!-- Row on the journal screen. %1$d species are about in month %2$s -->
+    <string name="season_row">%1$d zu finden in %2$s</string>
+
+    <!-- ============================================================ -->
+    <!-- Candidate: the page for one species, held up against the find -->
+
+    <!-- Section headings over a species' hazard -->
+    <string name="candidate_hazard_lethal">Diese Art kann tödlich sein</string>
+    <string name="candidate_hazard_severe">Diese Art kann schweren Schaden anrichten</string>
+    <string name="candidate_hazard_intoxicating">Diese Art hat Rauschwirkung</string>
+    <string name="candidate_hazard_gi">Diese Art macht krank</string>
+    <string name="candidate_hazard_unknown">Nicht als sicher bekannt</string>
+    <string name="candidate_hazard_unknown_body">Niemand hat aufgeschrieben, was diese Art bewirkt, in keine Richtung. Das ist nicht dasselbe wie sicher — es heißt nur, dass niemand nachgesehen hat.</string>
+    <!-- Row label beside how long symptoms take to appear -->
+    <string name="candidate_label_onset">Beginnt nach</string>
+    <!-- %1$s is the scientific name -->
+    <string name="candidate_cd_plate">Eine Zeichnung von %1$s</string>
+    <string name="candidate_section_look_for">Worauf du achten solltest</string>
+    <!-- Row label beside the months it is found in -->
+    <string name="candidate_label_season">Saison</string>
+    <!-- Row label beside typical sizes -->
+    <string name="candidate_label_size">Größe</string>
+    <!-- %1$d to %2$d millimetres -->
+    <string name="candidate_size_cap">Hut %1$d–%2$d mm</string>
+    <string name="candidate_size_stem">Stiel %1$d–%2$d mm</string>
+    <!-- Row label beside the reader's own measurement (past participle) -->
+    <string name="candidate_label_measured">Gemessen</string>
+    <!-- %1$d is the reader's measurement in mm, %2$s what was measured (e.g. cap width) -->
+    <string name="candidate_measured_within">%1$d mm — im üblichen Bereich für %2$s</string>
+    <string name="candidate_measured_smaller">%1$d mm — kleiner als üblich für %2$s, was junge Exemplare oft sind</string>
+    <string name="candidate_measured_bigger">%1$d mm — größer als üblich für %2$s</string>
+    <string name="candidate_section_confused_with">Verwechselt mit</string>
+    <!-- Line under a dangerous lookalike -->
+    <string name="candidate_lookalike_lethal">Kann tödlich sein.</string>
+    <string name="candidate_lookalike_severe">Kann schweren Schaden anrichten.</string>
+    <!-- %1$s is a list of characters (features) that distinguish the two -->
+    <string name="candidate_tells_apart">Unterscheidet sie: %1$s</string>
+    <!-- Section heading when the reader has answered nothing -->
+    <string name="candidate_section_like">Wie sie ist</string>
+    <!-- Section heading when the reader's answers can be compared -->
+    <string name="candidate_section_match">Passt sie?</string>
+    <string name="candidate_all_agree">Alles, was du notiert hast, passt.</string>
+    <!-- %1$d answers agree with the species, %2$d do not -->
+    <string name="candidate_agree_differ">%1$d passen, %2$d nicht.</string>
+    <string name="candidate_section_sources">Woher das stammt</string>
+    <string name="candidate_plate_credit">Zeichnung nachgezeichnet von %1$s, gemeinfrei.</string>
+    <string name="candidate_not_reviewed">Nicht von einem Mykologen geprüft. Aus veröffentlichten Beschreibungen geschrieben und kein Ersatz dafür, jemanden zu fragen.</string>
+    <string name="candidate_back">Zurück</string>
+    <!-- Note under a character row when the reader's answer matches -->
+    <string name="candidate_marked_agrees">hast du so notiert</string>
+    <!-- Note when it does not. %1$s is the reader's answer, in lower case -->
+    <string name="candidate_marked_differs">du hast %1$s notiert, das passt nicht</string>
+
+    <!-- ============================================================ -->
+    <!-- Entry: one find in the journal, with everything recorded about it -->
+
+    <!-- Under the date. %1$s is the characters count, %2$s the photographs count -->
+    <string name="entry_counts">%1$s · %2$s</string>
+    <!-- Characters = observed features of the mushroom that were answered -->
+    <plurals name="entry_characters">
+        <item quantity="one">%d Merkmal</item>
+        <item quantity="other">%d Merkmale</item>
+    </plurals>
+    <plurals name="entry_photographs">
+        <item quantity="one">%d Aufnahme</item>
+        <item quantity="other">%d Aufnahmen</item>
+    </plurals>
+    <!-- Section: characters that can only be answered later, at home -->
+    <string name="entry_section_deferred">Noch offen, für zu Hause</string>
+    <string name="entry_spore_print_how">Lass den Hut über Nacht mit den Lamellen nach unten auf Papier liegen. Der Sporenabdruck setzt sich fester als jedes andere Merkmal und ist im Gelände nicht zu bekommen.</string>
+    <string name="entry_deferred_cannot_say">Habe es versucht, kann es nicht sagen</string>
+    <string name="entry_section_not_ruled_out">Noch nicht ausgeschlossen</string>
+    <string name="entry_nothing_fits">Nichts passt zu allem, was du notiert hast. Diese kommen am nächsten, und eine der Antworten lohnt vielleicht noch einen zweiten Blick.</string>
+    <!-- %1$d species still fit, of %2$d -->
+    <string name="candidate_unchecked">Zu dessen %1$s ist nichts notiert, deshalb wurde das nicht geprüft.</string>
+    <string name="entry_still_fit">%1$d von %2$d passen noch zu deinen Notizen.</string>
+    <string name="entry_section_dangerous">Gefährlich und nicht ausgeschlossen</string>
+    <string name="entry_dangerous_tap">Tippe auf eine, um sie in Ruhe zu lesen.</string>
+    <!-- %1$s is a list of characters (features) that would rule it in or out -->
+    <string name="entry_would_settle">Würde es klären: %1$s</string>
+    <!-- %1$d more dangerous species not listed -->
+    <string name="entry_dangerous_more">…und %1$d weitere, die jede weitere Antwort oben nach und nach ausschließt.</string>
+    <string name="entry_section_missing">Was am meisten eingegrenzt hätte</string>
+    <!-- Under a character that can only be answered later -->
+    <string name="entry_missing_at_home">zu Hause, nicht im Gelände</string>
+    <string name="entry_section_photographs">Fotos</string>
+    <!-- In place of a photograph whose file is gone -->
+    <string name="entry_photo_missing">(fehlt)</string>
+    <!-- Remove is a two-tap action on a photograph: this, then entry_photo_tap_again under it -->
+    <string name="entry_photo_remove">Dieses entfernen</string>
+    <string name="entry_photo_tap_again">noch einmal tippen</string>
+    <string name="entry_old_note">Ein Ring oder eine Hülle, die nicht da sind, beweisen bei einem alten Exemplar nichts, deshalb wird ihretwegen nichts ausgeschlossen.</string>
+    <string name="entry_section_identified">Was es am Ende war</string>
+    <string name="entry_identified_placeholder">Ein Name, sobald jemand einen nennt</string>
+    <string name="entry_identified_from_list">Oder nimm eine aus der Liste unten.</string>
+    <string name="entry_section_where">Wo, und alles Weitere</string>
+    <string name="entry_note_placeholder">Alles, was die Fragen nicht abgedeckt haben</string>
+    <string name="entry_section_answers">Was du notiert hast</string>
+    <!-- Under entry_section_answers when nothing was answered -->
+    <string name="entry_answers_none">Noch nichts.</string>
+    <!-- Beside a character the reader looked at but could not tell -->
+    <string name="entry_answer_cannot_say">geschaut, kann es nicht sagen</string>
+    <string name="entry_answer_skipped">übersprungen</string>
+    <!-- Button: take a photograph (noun) -->
+    <string name="entry_photo">Foto</string>
+    <string name="entry_answer_more">Mehr beantworten</string>
+    <!-- Title of the system share sheet -->
+    <string name="entry_ask_chooser_title">Jemanden zu diesem Fund fragen</string>
+    <string name="entry_ask_someone">Jemanden danach fragen</string>
+    <string name="entry_close">Schließen</string>
+
+    <!-- ============================================================ -->
+    <!-- Photographs: the sheet for adding a photograph to a find -->
+
+    <string name="photos_title">Fotos</string>
+    <string name="photos_body">Wer auch immer gefragt wird, möchte die Unterseite und die Basis sehen. Der Rest ist freiwillig.</string>
+    <string name="photos_take_now">Jetzt aufnehmen</string>
+    <string name="photos_no_camera">Keine Kamera-App installiert.</string>
+    <string name="photos_not_readable">Das Bild konnte nicht gelesen werden und wurde daher nicht hinzugefügt. Es ist noch dort, wo es war.</string>
+    <string name="photos_choose_existing">Eines auswählen, das schon auf dem Telefon ist</string>
+    <string name="photos_back">Zurück</string>
+    <string name="photos_done">Fertig</string>
+    <!-- On a tile whose photograph has already been taken (past participle) -->
+    <string name="photos_slot_taken">aufgenommen</string>
+    <!-- The six photographs asked for. Each has a short label and, under it, why that picture is the one asked for -->
+    <string name="photos_slot_whole">Das Ganze</string>
+    <!-- "habit" = how it grows: alone, in a cluster, on its side -->
+    <string name="photos_slot_whole_why">In Proportion, damit Größe und Wuchs erkennbar sind.</string>
+    <string name="photos_slot_cap">Der Hut von oben</string>
+    <!-- "the edge" = the rim of the cap -->
+    <string name="photos_slot_cap_why">Oberfläche, Farbe und wie der Rand sitzt.</string>
+    <string name="photos_slot_underside">Unterseite</string>
+    <string name="photos_slot_underside_why">Lamellen, Poren oder Zähne und wie sie am Stiel ansetzen.</string>
+    <string name="photos_slot_stipe_base">Die Basis des Stiels</string>
+    <!-- A volva is a cup or sac around the base of some deadly mushrooms; it stays in the ground if the stem is cut -->
+    <string name="photos_slot_stipe_base_why">Ausgegraben, nicht abgeschnitten. Hier sitzen Volva oder Knolle, und das wird am häufigsten übersehen.</string>
+    <string name="photos_slot_in_situ">Wo er wuchs</string>
+    <!-- Substrate = what it grows on: soil, wood, leaf litter -->
+    <string name="photos_slot_in_situ_why">Substrat und was ringsum ist.</string>
+    <string name="photos_slot_spore_print">Der Sporenabdruck</string>
+    <string name="photos_slot_spore_print_why">Zu Hause, auf Papier, am nächsten Morgen.</string>
+
+    <!-- ============================================================ -->
+    <!-- About dialog. Keep the names of the app, people, projects and licences as they are -->
+
+    <!-- %1$s is the version number. 茸帳 (kinokochō) is the app's Japanese name -->
+    <string name="about_title">茸帳 Mushroom Journal %1$s</string>
+    <string name="about_what_it_is">Ein Feldführer zum Notieren. Er hält fest, was du gesehen hast, und grenzt ein, was es sein könnte — oft weit genug, dass jemand mit mehr Erfahrung etwas dazu sagen kann. Er entscheidet nicht, hat keine Meinung dazu, ob man etwas essen kann, und auf einem Bildschirm ohne Farbe könnte er das ohnehin nicht.</string>
+    <string name="coverage_collaborate">Andere Regionen sind sehr willkommen. Wenn du helfen möchtest, diesen Führer in deine Gegend zu bringen, schreib an die Adresse unter „Kontakt“ oder öffne ein Issue auf GitHub (wanderwildwood/kinokocho).</string>
+    <string name="coverage_statement">Zurzeit deckt dieser Führer nur die südlichen Appalachen der USA ab. Ein Pilz, der nicht aufgeführt ist, kann trotzdem bei dir wachsen, und manche sind tödlich. Iss niemals einen Pilz wegen dieser App.</string>
+    <string name="about_safety_heading">Sicherheit</string>
+    <string name="safety_disclaimer">Diese App ist ein Feldführer, kein Bestimmungsdienst und kein medizinischer Rat. Sie grenzt eine Liste ein und kann dir nicht sagen, dass ein Pilz essbar ist. Iss niemals einen wilden Pilz wegen dieser App: Manche töten, und Verwechslungen sind häufig. Wenn jemand einen Pilz gegessen hat, bei dem du unsicher bist, ruf sofort die Giftnotrufzentrale oder die örtliche Notrufnummer an.</string>
+    <string name="coverage_ok">Verstanden</string>
+    <string name="about_privacy_heading">Datenschutz</string>
+    <string name="about_privacy">Deine Funde und Fotos bleiben auf diesem Telefon. Die App hat keine Internetberechtigung und kann nicht online gehen. Die einzige Berechtigung, die sie erbittet, ist ein grober Standort, nur wenn du die Schaltfläche dafür drückst, und stets nur grob, nie ein genauer Ort. „Lamas füttern“ in Über öffnet eine Spendenseite (square.link) in deinem Browser, nur wenn du sie drückst. Die App sendet dorthin nichts; wenn du spendest, wird die Zahlung auf dieser Seite von Square abgewickelt, nicht von dieser App.</string>
+    <string name="about_privacy_close">Es gibt keine Werbung, keine Analyse und kein Tracking. Kopien des Journals und geteilte Funde gehen nur dorthin, wo du sie speichern oder senden möchtest.</string>
+    <string name="about_terms_heading">Bedingungen</string>
+    <string name="about_terms_licence">Diese App ist freie Software unter der GNU General Public License, ausschließlich Version 3. Sie kommt ohne Gewähr: Nutzung auf eigene Gefahr.</string>
+    <string name="about_terms">Dieser Führer ist Information, kein Rat. Er grenzt eine Liste ein; du entscheidest, und du bist verantwortlich für das, was du damit tust. Eine Spende über „Lamas füttern“ ist freiwillig und schaltet nichts frei: Die App ist mit und ohne dieselbe.</string>
+    <!-- The name of the app's licence -->
+    <string name="about_licence">GNU General Public License v3</string>
+    <string name="about_schema_credit">Merkmalschema und Zeichnungen — Original, dieses Projekt.</string>
+    <!-- A citation: the DELTA system by Watson and Dallwitz, 1974 -->
+    <string name="about_delta_credit">Fragenreihenfolge nach Watson &amp; Dallwitz, DELTA, 1974.</string>
+    <!-- Backup dialog, opened from the row under the journal title: the copy of everything and reading it back -->
+    <string name="backup_row">Journal sichern oder wiederherstellen</string>
+    <string name="backup_title">Sicherung</string>
+    <!-- Tappable: export a backup of the journal -->
+    <string name="backup_export">Eine Kopie von allem behalten</string>
+    <string name="backup_export_body">Ein Zip aller Funde und aller Fotos, gespeichert, wo du möchtest. Schlichtes JSON darin, ohne diese App lesbar.</string>
+    <!-- Tappable: import a backup -->
+    <string name="backup_import">Eine Kopie wieder einlesen</string>
+    <string name="backup_import_body">Ergänzt, was noch nicht hier ist. Nichts wird gelöscht und nichts überschrieben, sodass eine alte Kopie in einem vollen Journal beides behält.</string>
+    <!-- The donation link label, beside a drawing of a llama. A fixed phrase: a verb and an object, so the reader knows what pressing it does -->
+    <string name="about_feed_the_llamas">Lamas füttern</string>
+    <string name="about_no_browser_address">Kein Browser installiert. Die Adresse ist %1$s.</string>
+    <string name="about_close">Schließen</string>
+    <!-- Licences: the list and each library's page (shared screen) -->
+    <string name="licences_title">Lizenzen</string>
+    <string name="licences_back">Zurück</string>
+    <string name="licences_source_head">Quellcode</string>
+    <string name="licences_no_text">%s braucht hier keinen Lizenztext.</string>
+    <string name="licences_licence">Mushroom Journal ist freie Software: GPL-3.0-only, Urheberrecht wander wildwood. Worauf es aufbaut, behält seine eigenen Lizenzen, unten aufgeführt.</string>
+    <string name="licences_full_head">Vollständige Texte</string>
+    <string name="licences_full_gpl">GNU General Public License v3 (Volltext)</string>
+    <string name="licences_full_apache">Apache License 2.0 (Volltext)</string>
+    <string name="licences_full_ofl">SIL Open Font License 1.1 (Volltext)</string>
+    <string name="licences_full_ccby">Creative Commons Attribution 4.0 (Volltext)</string>
+
+    <!-- ============================================================ -->
+    <!-- Sharing, backup and restore -->
+
+    <!-- Subject line when a find is shared. %1$s is the date and time it was recorded -->
+    <string name="share_subject">Ein Pilz, %1$s</string>
+    <!-- The text of a shared find, written for someone who was not there. The character names and answers inside it are not in this file and stay as they are -->
+    <!-- First line. %1$s is the date and time it was recorded -->
+    <string name="share_first_line">Ein Pilz, %1$s</string>
+    <!-- %1$s is the name the reader already gave it, in their own words -->
+    <string name="share_recorded_as">Notiert als: %1$s</string>
+    <string name="share_what_i_could_see">Was ich sehen konnte</string>
+    <!-- One answer. %1$s is a character, e.g. "Cap colour"; %2$s what was seen, e.g. "White" -->
+    <string name="share_answer">%1$s: %2$s</string>
+    <!-- One measurement. %1$s is what was measured, e.g. "Cap width"; %2$d is millimetres -->
+    <string name="share_measurement">%1$s: %2$d mm</string>
+    <!-- Heading over characters the reader looked at and could not tell -->
+    <string name="share_could_not_say">Angeschaut und nicht beurteilbar</string>
+    <!-- Heading over the characters most worth recording that were not -->
+    <string name="share_not_recorded">Nicht notiert</string>
+    <!-- Heading over the species still possible: %1$d of %2$d in the region. Never phrase it as an identification -->
+    <string name="share_not_ruled_out">Nicht ausgeschlossen — %1$d von %2$d</string>
+    <!-- Last line. It must say plainly that nothing in the message is an identification -->
+    <string name="share_footer">Notiert mit Mushroom Journal, das eingrenzt und nicht entscheidet. Nichts hierin ist eine Bestimmung.</string>
+        <string name="export_saved">Die Kopie ist gespeichert.</string>
+    <string name="export_failed">Die Kopie konnte nicht gespeichert werden.</string>
+    <string name="import_could_not_read">Diese Datei konnte nicht gelesen werden.</string>
+    <string name="import_could_not_open">Diese Datei konnte nicht geöffnet werden.</string>
+    <string name="import_no_room">Auf dem Telefon ist nicht genug Platz, um diese Datei zu lesen.</string>
+    <string name="import_not_a_backup">Das sieht nicht nach einer Journalsicherung aus.</string>
+    <string name="import_no_journal">Kein Journal in dieser Datei.</string>
+    <string name="import_all_already_here">Alles in dieser Kopie war schon hier.</string>
+    <string name="import_nothing_to_read">Nichts in dieser Datei zu lesen.</string>
+    <!-- After reading a backup in. %1$s is import_finds_added, %2$s is import_with_photographs or empty, %3$s is import_already_here or empty -->
+    <string name="import_added_summary">%1$s%2$s.%3$s</string>
+    <plurals name="import_finds_added">
+        <item quantity="one">%d Fund hinzugefügt</item>
+        <item quantity="other">%d Funde hinzugefügt</item>
+    </plurals>
+    <!-- Continues import_finds_added, so it starts with a comma -->
+    <plurals name="import_with_photographs">
+        <item quantity="one">, mit %d Foto</item>
+        <item quantity="other">, mit %d Fotos</item>
+    </plurals>
+    <!-- Its own sentence after the first, so it starts with a space. %1$d finds in the backup were already in the journal -->
+    <string name="import_already_here">\u0020%1$d waren schon hier.</string>
+    <!-- Its own sentence after the others, so it starts with a space. %d finds in the backup not added because a photograph of theirs could not be written -->
+    <plurals name="import_held_back">
+        <item quantity="one">\u0020%d Fund wurde ausgelassen, weil ein Foto davon nicht geschrieben werden konnte, vielleicht aus Platzmangel. Schaffe etwas Platz und lies die Kopie erneut ein, um ihn zu übernehmen.</item>
+        <item quantity="other">\u0020%d Funde wurden ausgelassen, weil Fotos davon nicht geschrieben werden konnten, vielleicht aus Platzmangel. Schaffe etwas Platz und lies die Kopie erneut ein, um sie zu übernehmen.</item>
+    </plurals>
+    <string name="import_close">Schließen</string>
+    <!-- shared-about: contact row + privacy section (edit in /opt/projects/shared-about) -->
+    <string name="about_write_to">Schreib an %1$s</string>
+    <string name="about_no_mail_app">Keine E-Mail-App installiert. Die Adresse ist %1$s.</string>
+    <!-- shared-about: what a screen reader says for an About drawer, the heading passed in -->
+    <string name="about_open_drawer">%1$s öffnen</string>
+    <string name="about_close_drawer">%1$s schließen</string>
+    <string name="about_intro_head">Was sie tut</string>
+    <string name="about_contact_head">Kontakt</string>
+    <string name="about_links_head">Links</string>
+    <string name="privacy_who_title">Wer wir sind</string>
+    <string name="privacy_who">Diese App wird gemacht von wander wildwood, einer unabhängigen Entwicklerin: eine Person, kein Unternehmen. Damit ist wander wildwood verantwortlich für alles, was die App selbst verarbeitet, und das ist sehr wenig: Was du eingibst, bleibt auf diesem Telefon, solange du es nicht selbst irgendwohin sendest. Die App sendet nichts nach außen: Sie hat keine Internetberechtigung. Bei der Entwicklerin kommt nichts an.</string>
+    <string name="privacy_contact_title">Wie du uns erreichst</string>
+    <string name="privacy_contact">Schreib an email@wanderthe.dev, wegen deiner Daten oder wegen allem anderen.</string>
+    <string name="privacy_rights_title">Deine Rechte</string>
+    <string name="privacy_rights">Nach der DSGVO kannst du Auskunft über die zu dir gespeicherten Daten verlangen, ihre Berichtigung oder Löschung, die Einschränkung der Verarbeitung oder Widerspruch dagegen, eine Kopie mitnehmen, eine Einwilligung widerrufen und dich bei einer Datenschutzaufsicht beschweren. Da die App alles nur auf deinem Telefon speichert, kannst du das meiste selbst tun: einen Fund in der App bearbeiten oder löschen, eine Kopie von allem über die Zeile „Sicherung“ unter dem Journaltitel behalten, die App-Daten in den Android-Einstellungen löschen oder die App deinstallieren.</string>
+    <string name="privacy_basis_title">Rechtsgrundlage und Speicherdauer</string>
+    <string name="privacy_basis">Die App liefert der Entwicklerin keine personenbezogenen Daten, daher braucht sie dafür keine Rechtsgrundlage nach der DSGVO. Was die App auf diesem Telefon tut, tut sie für dich und deinen eigenen Gebrauch.</string>
+    <string name="privacy_kept">Was die App auf diesem Telefon speichert, bleibt, bis du es löschst, die App-Daten in den Android-Einstellungen löschst oder die App deinstallierst. Was außerhalb der App gespeichert, geteilt oder synchronisiert wurde, bleibt dort, bis es dort entfernt wird.</string>
+    <string name="privacy_home">Wenn Home, der Launcher der Autorin, auf dem Telefon ist, folgt die App dessen Dunkelmodus-Schalter. Sie fragt Home nur, ob der Dunkelmodus an ist, und die Antwort bleibt auf dem Telefon.</string>
+    <string name="legal_updated">Zuletzt aktualisiert am 29. Dezember 2026.</string>
+    <!-- /shared-about -->
+    <string name="settings_dark">Dunkelmodus</string>
+    <string name="page_arrow_previous">Vorherige Seite</string>
+    <string name="page_arrow_next">Nächste Seite</string>
+    <string name="selection_more">Mehr</string>
+</resources>
